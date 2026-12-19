@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="20" fill="#0A0A0C"/>
+  <rect x="28" y="28" width="584" height="344" rx="14" stroke="rgba(255,255,255,0.12)" stroke-dasharray="6 6" fill="rgba(255,255,255,0.02)"/>
+  <circle cx="56" cy="56" r="6" fill="#E11D1D"/>
+  <text x="74" y="61" fill="#A1A1AA" font-family="monospace" font-size="13" letter-spacing="2">PROJECT SLOT</text>
+  <text x="48" y="185" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="40">[Add here]</text>
+  <text x="48" y="225" fill="#A1A1AA" font-family="monospace" font-size="14">Update in src/data/content.ts</text>
+</svg>

@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #050505;
+  --accent-red: #e11d1d;
+  --accent-orange: #ff5a1f;
+  --text-primary: #ffffff;
+  --text-muted: #a1a1aa;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 84px;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+}
+
+/* Custom typography helpers */
+.font-display {
+  font-family: 'Anton', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-script {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+.display-slant {
+  display: inline-block;
+  transform: skewX(-6deg);
+}
+
+.text-outline-footer {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.24);
+}
+
+/* Giant backdrop word gradient matching reference screenshots */
+.hero-backdrop-word {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 244, 240, 0.96) 0%,
+    rgba(255, 118, 86, 0.94) 34%,
+    #e11d1d 70%,
+    rgba(130, 10, 10, 0.6) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft bottom fade mask on transparent hero portrait so feet melt into the grid floor */
+.hero-portrait-mask {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 98%);
+}
+
+/* Reusable glass surface */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 1rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(225, 29, 29, 0.35);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+/* Perspective grid floor */
+.perspective-grid-wrapper {
+  perspective: 460px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.perspective-grid-plane {
+  position: absolute;
+  inset: 0 -45% -65% -45%;
+  transform: rotateX(66deg);
+  transform-origin: center top;
+  background-image:
+    linear-gradient(to right, rgba(225, 29, 29, 0.36) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(225, 29, 29, 0.32) 1px, transparent 1px);
+  background-size: 62px 46px;
+  mask-image: radial-gradient(ellipse 82% 85% at 50% 58%, rgba(0, 0, 0, 0.95) 20%, transparent 86%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 85% at 50% 58%, rgba(0, 0, 0, 0.95) 20%, transparent 86%);
+}
+
+/* Infinite tech marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #e11d1d;
+  outline-offset: 3px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
